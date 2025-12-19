@@ -3,27 +3,29 @@
     "name": "UnQueTvPoc",
     "slug": "UnQueTvPoc",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "platforms": ["android", "ios"],
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
+    "newArchEnabled": false,
     "ios": {
-      "supportsTablet": true
+      "supportsTV": true,
+      "bundleIdentifier": "com.unque.UnQueTvPoc"
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
+      "isTV": true,
+      "package": "com.unque.UnQueTvPoc"
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      ["@react-native-tvos/config-tv", { "isTV": true }],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "isTV": true,
+            "buildReactNativeFromSource": true
+          }
+        }
+      ]
+    ]
   }
 }
